@@ -60,34 +60,25 @@ function escapeHtml(value) {
 function validate(payload) {
   const data = {
     name: clean(payload.name, 80),
-    contact: clean(payload.contact, 120),
-    eventType: clean(payload.eventType, 80),
-    date: clean(payload.date, 80),
-    guests: clean(payload.guests, 40),
-    details: clean(payload.details, 1500)
+    discord: clean(payload.discord, 120),
+    dotaNumbers: clean(payload.dotaNumbers, 80)
   };
 
   const errors = [];
-  if (data.name.length < 2) errors.push('Укажите имя.');
-  if (data.contact.length < 3) errors.push('Укажите контакт для связи.');
-  if (data.eventType.length < 2) errors.push('Укажите тип события.');
-  if (data.date.length < 2) errors.push('Укажите дату/время.');
+  if (data.name.length < 2) errors.push('Укажи имя.');
+  if (data.discord.length < 2) errors.push('Укажи ник в Discord.');
+  if (data.dotaNumbers.length < 2) errors.push('Укажи цифры в Доте (MMR или ID профиля).');
 
   return { data, errors };
 }
 
 function buildMessage(data, meta) {
   const lines = [
-    '<b>Новая заявка на событие</b>',
+    '<b>Новая заявка · Дота</b>',
     '',
     `<b>Имя:</b> ${escapeHtml(data.name)}`,
-    `<b>Контакт:</b> ${escapeHtml(data.contact)}`,
-    `<b>Событие:</b> ${escapeHtml(data.eventType)}`,
-    `<b>Дата/время:</b> ${escapeHtml(data.date)}`,
-    `<b>Гостей:</b> ${escapeHtml(data.guests || '—')}`,
-    '',
-    '<b>Комментарий:</b>',
-    escapeHtml(data.details || '—'),
+    `<b>Ник в Discord:</b> ${escapeHtml(data.discord)}`,
+    `<b>Цифры в Доте:</b> ${escapeHtml(data.dotaNumbers)}`,
     '',
     `<i>Отправлено: ${escapeHtml(meta.submittedAt)}</i>`
   ];

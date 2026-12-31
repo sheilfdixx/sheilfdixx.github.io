@@ -4,8 +4,7 @@
   const submitBtn = document.getElementById('submit-btn');
   const btnText = submitBtn.querySelector('.btn-text');
 
-  // If frontend is hosted separately (e.g. GitHub Pages) from backend,
-  // set window.EVENT_FORM_API_BASE = 'https://your-backend.example.com'
+  // Address of hidden backend (see config.js).
   const API_BASE = window.EVENT_FORM_API_BASE || '';
 
   function setStatus(message, type) {
@@ -28,24 +27,20 @@
     const formData = new FormData(form);
     return {
       name: String(formData.get('name') || '').trim(),
-      contact: String(formData.get('contact') || '').trim(),
-      eventType: String(formData.get('eventType') || '').trim(),
-      date: String(formData.get('date') || '').trim(),
-      guests: String(formData.get('guests') || '').trim(),
-      details: String(formData.get('details') || '').trim()
+      discord: String(formData.get('discord') || '').trim(),
+      dotaNumbers: String(formData.get('dotaNumbers') || '').trim()
     };
   }
 
   function validate(payload) {
-    if (payload.name.length < 2) return { field: 'name', message: 'Напишите, как к вам обращаться.' };
-    if (payload.contact.length < 3) return { field: 'contact', message: 'Оставьте контакт для связи.' };
-    if (payload.eventType.length < 2) return { field: 'eventType', message: 'Укажите тип события.' };
-    if (payload.date.length < 2) return { field: 'date', message: 'Укажите дату или время.' };
+    if (payload.name.length < 2) return { field: 'name', message: 'Напиши своё имя.' };
+    if (payload.discord.length < 2) return { field: 'discord', message: 'Укажи ник в Discord.' };
+    if (payload.dotaNumbers.length < 2) return { field: 'dotaNumbers', message: 'Укажи цифры в Доте (MMR или ID профиля).' };
     return null;
   }
 
   function markError(fieldName) {
-    const fields = form.querySelectorAll('input, textarea');
+    const fields = form.querySelectorAll('input');
     fields.forEach((el) => el.classList.remove('has-error'));
     if (!fieldName) return;
     const field = form.elements.namedItem(fieldName);
@@ -88,15 +83,14 @@
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok || !result.ok) {
-        const message = result.error || 'Не удалось отправить заявку. Попробуйте еще раз.';
-        setStatus(message, 'error');
+        setStatus(result.error || 'Не удалось отправить заявку. Попробуй ещё раз.', 'error');
         return;
       }
 
       form.reset();
-      setStatus('Заявка отправлена. Я свяжусь с вами в ближайшее время.', 'success');
-    } catch (error) {
-      setStatus('Нет связи с сервером. Проверьте интернет или попробуйте позже.', 'error');
+      setStatus('Заявка отправлена. Свяжемся с тобой в Discord.', 'success');
+    } catch {
+      setStatus('Нет связи с сервером. Проверь интернет или попробуй позже.', 'error');
     } finally {
       setLoading(false);
     }
