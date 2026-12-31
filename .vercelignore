@@ -1,0 +1,6 @@
+node_modules
+.env
+.env.*
+.agents
+skills-lock.json
+README.md

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Оставьте заявку на событие — быстро и просто.">
+  <title>Заявка на событие</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-orb bg-orb-a"></span>
+    <span class="bg-orb bg-orb-b"></span>
+  </div>
+
+  <main class="shell">
+    <section class="intro" aria-label="Вступление">
+      <p class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">личная заявка</span>
+      </p>
+
+      <h1 class="title">
+        Расскажите
+        <span class="title-italic">о событии</span>
+      </h1>
+
+      <p class="lead">
+        Оставьте детали — заявка придёт мне в Telegram, и я отвечу вам лично, чтобы уточнить всё важное.
+      </p>
+
+      <div class="intro-notes">
+        <div class="note">
+          <span class="note-label">Формат</span>
+          <p class="note-value">встреча, праздник, съёмка, любая идея</p>
+        </div>
+        <div class="note">
+          <span class="note-label">Ответ</span>
+          <p class="note-value">личным сообщением после заявки</p>
+        </div>
+      </div>
+
+      <p class="intro-footer">Несколько полей — и мы уже на связи.</p>
+    </section>
+
+    <section class="form-panel" aria-label="Форма заявки">
+      <div class="panel-head">
+        <p class="panel-kicker">Форма</p>
+        <p class="panel-sub">Поля со звёздочкой обязательны</p>
+      </div>
+
+      <form id="event-form" class="event-form" novalidate>
+        <div class="field">
+          <label for="name">Имя <span class="req">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required maxlength="80">
+        </div>
+
+        <div class="field">
+          <label for="contact">Контакт для связи <span class="req">*</span></label>
+          <input id="contact" name="contact" type="text" autocomplete="tel" placeholder="Telegram, телефон или email" required maxlength="120">
+          <p class="field-hint">Чтобы я мог быстро вам ответить.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="eventType">Тип события <span class="req">*</span></label>
+            <input id="eventType" name="eventType" type="text" placeholder="Например: день рождения" required maxlength="80" list="event-suggestions">
+            <datalist id="event-suggestions">
+              <option value="День рождения">
+              <option value="Встреча">
+              <option value="Фотосъёмка">
+              <option value="Корпоратив">
+              <option value="Вечеринка">
+              <option value="Свидание">
+              <option value="Другое">
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label for="date">Дата и время <span class="req">*</span></label>
+            <input id="date" name="date" type="text" placeholder="Например: 15 мая, вечер" required maxlength="80">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guests">Количество гостей</label>
+          <input id="guests" name="guests" type="text" placeholder="Если знаете" maxlength="40">
+        </div>
+
+        <div class="field">
+          <label for="details">Комментарий</label>
+          <textarea id="details" name="details" rows="5" placeholder="Пожелания, место, идея, любой важный нюанс" maxlength="1500"></textarea>
+        </div>
+
+        <div class="form-footer">
+          <p class="privacy-note">Нажимая кнопку, вы отправляете заявку владельцу сайта.</p>
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span class="btn-text">Отправить заявку</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-mark" aria-hidden="true"></span>
+    <span>Заявка уходит напрямую в Telegram</span>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
