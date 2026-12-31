@@ -1,77 +1,35 @@
 # sheilfdixx.github.io
 
-Простой сайт-заявка на событие: посетитель заполняет форму, а заявка прилетает вам в Telegram через Bot API.
+Сайт-заявка на событие: гости заполняют форму на `sheilfdixx.github.io`, а заявка сразу приходит в Telegram-канал владельца через Bot API.
 
-## Что внутри
+## Как устроено
 
-- `public/` — фронтенд (статическая страница с формой)
-- `server.js` — небольшой Express-бэкенд (`/api/event-request`), который отправляет заявку в Telegram
-- `.env.example` — пример конфигурации
+- `index.html`, `styles.css`, `app.js` — страница с формой (GitHub Pages)
+- `config.js` — адрес скрытого бэкенда
+- `api/event-request.js` — серверная функция (Vercel), отправляет заявку в Telegram; токен бота хранится только на сервере
+- `server.js` — локальный запуск всего вместе (для тестов)
 
-## Быстрый запуск локально
+## Для владельца: что нужно один раз
 
-1. Установите зависимости:
+1. Создать бота у [@BotFather](https://t.me/BotFather) (`/newbot`), добавить бота админом в приватный канал с правом публикации.
+2. Задеплоить репозиторий на [Vercel](https://vercel.com) (бесплатно) и задать в Settings → Environment Variables:
+   - `TELEGRAM_BOT_TOKEN` — токен бота
+   - `TELEGRAM_CHAT_ID` — ID канала (вида `-100...`)
+3. В `config.js` указать ссылку на Vercel-проект (если отличается от `https://event-form-backend.vercel.app`).
 
-   ```bash
-   npm install
-   ```
+## Локальный тест
 
-2. Создайте `.env` на основе примера:
+```bash
+npm install
+# создайте .env из .env.example и заполните TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID
+npm start
+```
 
-   ```bash
-   copy .env.example .env
-   ```
-
-   Заполните значения:
-
-   - `TELEGRAM_BOT_TOKEN` — токен бота от [@BotFather](https://t.me/BotFather)
-   - `TELEGRAM_CHAT_ID` — ID чата, куда слать заявки (личный чат/группа/канал)
-
-3. Запустите сервер:
-
-   ```bash
-   npm start
-   ```
-
-4. Откройте `http://localhost:3000`.
-
-## Как получить Telegram-настройки
-
-- **BOT_TOKEN**: напишите `@BotFather` в Telegram → `/newbot` → скопируйте токен.
-- **CHAT_ID**: напишите что-нибудь своему боту, затем откройте `https://api.telegram.org/bot<ТОКЕН>/getUpdates` и возьмите `chat.id`. Для группы/канала бот должен быть добавлен туда (для канала — с правом постинга).
-
-## Деплой
-
-Это Node.js-приложение (фронтенд + API в одном). Его можно задеплоить на любой платформе с Node.js (Render, Railway, VPS, и т.д.).
-
-- Команда запуска: `npm start`
-- Переменные окружения: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `PORT` (опционально)
-
-### Если фронтенд отдельно (например, GitHub Pages)
-
-Сам по себе GitHub Pages не запускает Node.js-бэкенд. В этом случае:
-
-1. Задеплойте `server.js` отдельно (Render/Railway/VPS).
-2. В `public/index.html` перед подключением `app.js` задайте адрес бэкенда:
-
-   ```html
-   <script>window.EVENT_FORM_API_BASE = 'https://your-backend.example.com';</script>
-   <script src="/app.js"></script>
-   ```
+Откройте `http://localhost:3000`.
 
 ## API
 
 `POST /api/event-request`
 
-```json
-{
-  "name": "Имя",
-  "contact": "@username",
-  "eventType": "День рождения",
-  "date": "15 мая, 18:00",
-  "guests": "10",
-  "details": "Комментарий"
-}
-```
-
 Обязательные поля: `name`, `contact`, `eventType`, `date`.
+Опциональные: `guests`, `details`.
